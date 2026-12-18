@@ -22,6 +22,12 @@ import { assetUrl } from "@/lib/asset-url";
 import plum from "@/assets/royal-plum-embroidered-co-ord.png.asset.json";
 import pink from "@/assets/blush-pink-embroidered-palazzo-set.jpeg.asset.json";
 import cocoa from "@/assets/cocoa-embroidered-kurta-palazzo-set.jpeg.asset.json";
+import christmasRed from "@/assets/christmas-crimson-wrap-leather-mini.jpg.asset.json";
+import christmasBurgundy from "@/assets/christmas-burgundy-embellished-knit-leather-mini.jpg.asset.json";
+import christmasIvoryTiered from "@/assets/christmas-ivory-knit-tiered-mini.jpg.asset.json";
+import christmasSage from "@/assets/christmas-sage-smocked-leather-mini.jpg.asset.json";
+import christmasBlack from "@/assets/christmas-black-sequin-tiered-mini.jpg.asset.json";
+import christmasIvoryRed from "@/assets/christmas-ivory-red-pencil-skirt.jpg.asset.json";
 
 export const WHATSAPP_NUMBER = "919811669057";
 export const INSTAGRAM = "sheratal_";
@@ -34,6 +40,7 @@ export type Product = {
   price: number;
   /** Optional discounted price — when set, `price` renders struck-through. */
   salePrice?: number;
+  collection?: typeof CHRISTMAS_COLLECTION;
   image: string;
   gallery?: string[];
   sizes: string[];
@@ -46,6 +53,7 @@ export type Product = {
 // Products are structured so a future Instagram Graph API integration
 // can hydrate this list from @sheratal_ feed content.
 const SIZES_FULL = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL"];
+export const CHRISTMAS_COLLECTION = "CHRISTMAS COLLECTION" as const;
 
 export const products: Product[] = [
   {
@@ -310,6 +318,87 @@ products.push(
     checkoutMode: "whatsapp",
     description: "A deep cocoa-brown kurta set with delicate contrasting embroidery along the neckline, cuffs and hem. Coordinating palazzo trousers and a patterned dupatta bring timeless ethnic elegance.",
     details: ["Contrasting embroidered motifs and borders", "Coordinating palazzo trousers", "Matching patterned dupatta"],
+  },
+);
+
+products.push(
+  {
+    id: "christmas-crimson-wrap-knit-leather-mini-set",
+    name: "Crimson Wrap Knit Sweater & Belted Leather Mini Skirt Set",
+    category: "Western Dresses",
+    collection: CHRISTMAS_COLLECTION,
+    price: 3000,
+    salePrice: 1500,
+    image: assetUrl(christmasRed),
+    sizes: SIZES_FULL,
+    checkoutMode: "whatsapp",
+    description: "A scarlet wrap-front knit with an asymmetric hem, styled with a belted black leather-look mini skirt for a polished festive evening.",
+    details: ["Soft red wrap-knit sweater", "Belted black leather-look mini skirt", "Festive day-to-evening styling"],
+  },
+  {
+    id: "christmas-burgundy-embellished-knit-leather-mini-set",
+    name: "Burgundy Embellished Sweater & Leather Mini Skirt Set",
+    category: "Western Dresses",
+    collection: CHRISTMAS_COLLECTION,
+    price: 3000,
+    salePrice: 1500,
+    image: assetUrl(christmasBurgundy),
+    sizes: SIZES_FULL,
+    checkoutMode: "whatsapp",
+    description: "A deep burgundy knit with luminous silver embellishment, paired with a sleek black leather-look mini skirt for an elegant holiday look.",
+    details: ["Burgundy long-sleeve knit", "Silver embellished front detail", "Black leather-look mini skirt"],
+  },
+  {
+    id: "christmas-ivory-textured-knit-tiered-mini-set",
+    name: "Ivory Textured Sweater & Tiered Mini Skirt Set",
+    category: "Western Dresses",
+    collection: CHRISTMAS_COLLECTION,
+    price: 3000,
+    salePrice: 1500,
+    image: assetUrl(christmasIvoryTiered),
+    sizes: SIZES_FULL,
+    checkoutMode: "whatsapp",
+    description: "A plush ivory cable-textured sweater meets a softly tiered brown mini skirt in a cosy, refined festive pairing.",
+    details: ["Ivory cable-textured sweater", "Layered brown tiered mini skirt", "Soft winter-ready styling"],
+  },
+  {
+    id: "christmas-sage-smocked-knit-belted-mini-set",
+    name: "Sage Smocked Knit Top & Belted Mini Skirt Set",
+    category: "Western Dresses",
+    collection: CHRISTMAS_COLLECTION,
+    price: 3000,
+    salePrice: 1500,
+    image: assetUrl(christmasSage),
+    sizes: SIZES_FULL,
+    checkoutMode: "whatsapp",
+    description: "A soft sage smocked knit top with gentle puff sleeves pairs with a belted black leather-look mini skirt for a polished seasonal silhouette.",
+    details: ["Sage smocked knit bodice", "Soft puff sleeves", "Belted black leather-look mini skirt"],
+  },
+  {
+    id: "christmas-black-sequin-knit-tiered-mini-set",
+    name: "Black Sequin Sweater & Tiered Mini Skirt Set",
+    category: "Western Dresses",
+    collection: CHRISTMAS_COLLECTION,
+    price: 3000,
+    salePrice: 1500,
+    image: assetUrl(christmasBlack),
+    sizes: SIZES_FULL,
+    checkoutMode: "whatsapp",
+    description: "A black knit glimmering with sequin embellishment is styled with a flowing brown tiered mini skirt for effortless holiday eveningwear.",
+    details: ["Black sequin-detailed sweater", "Brown tiered mini skirt", "Festive evening styling"],
+  },
+  {
+    id: "christmas-ivory-sweater-red-pencil-skirt-set",
+    name: "Ivory Textured Sweater & Red Pencil Skirt Set",
+    category: "Western Dresses",
+    collection: CHRISTMAS_COLLECTION,
+    price: 3000,
+    salePrice: 1500,
+    image: assetUrl(christmasIvoryRed),
+    sizes: SIZES_FULL,
+    checkoutMode: "whatsapp",
+    description: "A soft ivory textured sweater brings a cosy contrast to a vivid red pencil skirt, creating a timeless, polished Christmas outfit.",
+    details: ["Ivory textured sweater", "Red tailored pencil skirt", "Elegant festive colour pairing"],
   },
 );
 

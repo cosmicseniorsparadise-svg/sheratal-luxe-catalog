@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { products, categories, formatPrice, whatsappUrl } from "@/lib/products";
+import { products, categories, CHRISTMAS_COLLECTION, formatPrice, whatsappUrl } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 
 export const Route = createFileRoute("/shop")({
@@ -23,7 +23,12 @@ export const Route = createFileRoute("/shop")({
 
 function Shop() {
   const [active, setActive] = useState<string>("All");
-  const filtered = active === "All" ? products : products.filter((p) => p.category === active);
+  const filters = ["All", ...categories, CHRISTMAS_COLLECTION];
+  const filtered = active === "All"
+    ? products
+    : active === CHRISTMAS_COLLECTION
+      ? products.filter((p) => p.collection === CHRISTMAS_COLLECTION)
+      : products.filter((p) => p.category === active);
 
   return (
     <div className="container-lux pt-16 md:pt-24 pb-24">
@@ -39,7 +44,7 @@ function Shop() {
 
       {/* Filters */}
       <div className="mt-12 flex flex-wrap justify-center gap-2 md:gap-3">
-        {["All", ...categories].map((c) => (
+        {filters.map((c) => (
           <button
             key={c}
             onClick={() => setActive(c)}

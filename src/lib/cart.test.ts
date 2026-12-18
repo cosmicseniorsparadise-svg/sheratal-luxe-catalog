@@ -26,6 +26,21 @@ test("new outfits add, update and remove without Shopify requests", async () => 
     assert.equal(requests, 0);
     assert.equal(await cart.setQty("royal-plum-embroidered-co-ord-set", "M", 0), true);
     assert.equal(cartTotal(readLines()), 5348);
+    for (const id of [
+      "christmas-crimson-wrap-knit-leather-mini-set",
+      "christmas-burgundy-embellished-knit-leather-mini-set",
+      "christmas-ivory-textured-knit-tiered-mini-set",
+      "christmas-sage-smocked-knit-belted-mini-set",
+      "christmas-black-sequin-knit-tiered-mini-set",
+      "christmas-ivory-sweater-red-pencil-skirt-set",
+    ]) {
+      assert.equal(await cart.add(id, "M"), true);
+    }
+    assert.equal(cartTotal(readLines()), 14348);
+    assert.equal(needsAssistedOrder(readLines()), true);
+    await cart.sync();
+    cart.checkout();
+    assert.equal(requests, 0);
     cart.clear();
   } finally {
     globalThis.fetch = originalFetch;

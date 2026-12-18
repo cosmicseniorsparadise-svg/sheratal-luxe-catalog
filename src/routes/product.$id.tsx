@@ -41,7 +41,7 @@ function ProductDetail() {
   const [adding, setAdding] = useState(false);
   const navigate = useNavigate();
 
-  const message = `Hello SHERATAL,\n\nI'd like to order:\n• ${product.name}${size ? ` (Size ${size})` : ""}\n• ${formatPrice(product.price)}\n\nCould you share availability and next steps?`;
+  const message = `Hello SHERATAL,\n\nI'd like to order:\n• ${product.name}${size ? ` (Size ${size})` : ""}\n• ${formatPrice(product.salePrice ?? product.price)}\n\nCould you share availability and next steps?`;
 
   const related = products.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 3);
 
@@ -161,7 +161,14 @@ function ProductDetail() {
                 <Link to="/product/$id" params={{ id: p.id }} className="block mt-4">
                   <div className="flex items-baseline justify-between">
                     <h4 className="font-serif text-lg">{p.name}</h4>
-                    <span className="text-sm text-muted-foreground">{formatPrice(p.price)}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {p.salePrice ? (
+                        <>
+                          <span className="line-through text-muted-foreground/70 mr-2">{formatPrice(p.price)}</span>
+                          <span className="text-[color:var(--gold-deep)] font-medium">{formatPrice(p.salePrice)}</span>
+                        </>
+                      ) : formatPrice(p.price)}
+                    </span>
                   </div>
                 </Link>
               </div>
